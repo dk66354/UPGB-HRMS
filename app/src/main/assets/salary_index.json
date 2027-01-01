@@ -1,0 +1,812 @@
+[
+  {
+    "key": "2020-02",
+    "month": "February",
+    "year": 2020,
+    "page": 1,
+    "gross": "36943",
+    "deduction": "3306",
+    "net": "33637",
+    "file": "2020-02.pdf"
+  },
+  {
+    "key": "2020-03",
+    "month": "March",
+    "year": 2020,
+    "page": 2,
+    "gross": "46578",
+    "deduction": "4169",
+    "net": "42409",
+    "file": "2020-03.pdf"
+  },
+  {
+    "key": "2020-04",
+    "month": "April",
+    "year": 2020,
+    "page": 3,
+    "gross": "46578",
+    "deduction": "4169",
+    "net": "42409",
+    "file": "2020-04.pdf"
+  },
+  {
+    "key": "2020-05",
+    "month": "May",
+    "year": 2020,
+    "page": 4,
+    "gross": "46630",
+    "deduction": "4984",
+    "net": "41646",
+    "file": "2020-05.pdf"
+  },
+  {
+    "key": "2020-06",
+    "month": "June",
+    "year": 2020,
+    "page": 5,
+    "gross": "47030",
+    "deduction": "4174",
+    "net": "42856",
+    "file": "2020-06.pdf"
+  },
+  {
+    "key": "2020-07",
+    "month": "July",
+    "year": 2020,
+    "page": 6,
+    "gross": "47030",
+    "deduction": "24346.09",
+    "net": "22683.91",
+    "file": "2020-07.pdf"
+  },
+  {
+    "key": "2020-08",
+    "month": "August",
+    "year": 2020,
+    "page": 7,
+    "gross": "47388",
+    "deduction": "9923",
+    "net": "37465",
+    "file": "2020-08.pdf"
+  },
+  {
+    "key": "2020-09",
+    "month": "September",
+    "year": 2020,
+    "page": 8,
+    "gross": "47388",
+    "deduction": "9923",
+    "net": "37465",
+    "file": "2020-09.pdf"
+  },
+  {
+    "key": "2020-10",
+    "month": "October",
+    "year": 2020,
+    "page": 9,
+    "gross": "47388",
+    "deduction": "9818",
+    "net": "37570",
+    "file": "2020-10.pdf"
+  },
+  {
+    "key": "2020-11",
+    "month": "November",
+    "year": 2020,
+    "page": 10,
+    "gross": "48486",
+    "deduction": "9655",
+    "net": "38831",
+    "file": "2020-11.pdf"
+  },
+  {
+    "key": "2020-12",
+    "month": "December",
+    "year": 2020,
+    "page": 11,
+    "gross": "48536",
+    "deduction": "9827",
+    "net": "38709",
+    "file": "2020-12.pdf"
+  },
+  {
+    "key": "2021-01",
+    "month": "January",
+    "year": 2021,
+    "page": 12,
+    "gross": "48511",
+    "deduction": "10170",
+    "net": "38341",
+    "file": "2021-01.pdf"
+  },
+  {
+    "key": "2021-02",
+    "month": "February",
+    "year": 2021,
+    "page": 13,
+    "gross": "51378",
+    "deduction": "10300",
+    "net": "41078",
+    "file": "2021-02.pdf"
+  },
+  {
+    "key": "2021-03",
+    "month": "March",
+    "year": 2021,
+    "page": 14,
+    "gross": "51378",
+    "deduction": "9953",
+    "net": "41425",
+    "file": "2021-03.pdf"
+  },
+  {
+    "key": "2021-04",
+    "month": "April",
+    "year": 2021,
+    "page": 15,
+    "gross": "58087",
+    "deduction": "7336",
+    "net": "50751",
+    "file": "2021-04.pdf"
+  },
+  {
+    "key": "2021-05",
+    "month": "May",
+    "year": 2021,
+    "page": 16,
+    "gross": "57872",
+    "deduction": "9302",
+    "net": "48570",
+    "file": "2021-05.pdf"
+  },
+  {
+    "key": "2021-06",
+    "month": "June",
+    "year": 2021,
+    "page": 17,
+    "gross": "57872",
+    "deduction": "7511",
+    "net": "50361",
+    "file": "2021-06.pdf"
+  },
+  {
+    "key": "2021-07",
+    "month": "July",
+    "year": 2021,
+    "page": 18,
+    "gross": "57872",
+    "deduction": "5408",
+    "net": "52464",
+    "file": "2021-07.pdf"
+  },
+  {
+    "key": "2021-08",
+    "month": "August",
+    "year": 2021,
+    "page": 19,
+    "gross": "58789",
+    "deduction": "5845",
+    "net": "52944",
+    "file": "2021-08.pdf"
+  },
+  {
+    "key": "2021-09",
+    "month": "September",
+    "year": 2021,
+    "page": 20,
+    "gross": "58789",
+    "deduction": "5683",
+    "net": "53106",
+    "file": "2021-09.pdf"
+  },
+  {
+    "key": "2021-10",
+    "month": "October",
+    "year": 2021,
+    "page": 21,
+    "gross": "58789",
+    "deduction": "6231",
+    "net": "52558",
+    "file": "2021-10.pdf"
+  },
+  {
+    "key": "2021-11",
+    "month": "November",
+    "year": 2021,
+    "page": 22,
+    "gross": "59919",
+    "deduction": "6566",
+    "net": "53353",
+    "file": "2021-11.pdf"
+  },
+  {
+    "key": "2021-12",
+    "month": "December",
+    "year": 2021,
+    "page": 23,
+    "gross": "59919",
+    "deduction": "6763",
+    "net": "53156",
+    "file": "2021-12.pdf"
+  },
+  {
+    "key": "2022-01",
+    "month": "January",
+    "year": 2022,
+    "page": 24,
+    "gross": "59919",
+    "deduction": "6074",
+    "net": "53845",
+    "file": "2022-01.pdf"
+  },
+  {
+    "key": "2022-02",
+    "month": "February",
+    "year": 2022,
+    "page": 25,
+    "gross": "63462",
+    "deduction": "6369",
+    "net": "57093",
+    "file": "2022-02.pdf"
+  },
+  {
+    "key": "2022-03",
+    "month": "March",
+    "year": 2022,
+    "page": 26,
+    "gross": "63462",
+    "deduction": "7266",
+    "net": "56196",
+    "file": "2022-03.pdf"
+  },
+  {
+    "key": "2022-04",
+    "month": "April",
+    "year": 2022,
+    "page": 27,
+    "gross": "63462",
+    "deduction": "6709",
+    "net": "56753",
+    "file": "2022-04.pdf"
+  },
+  {
+    "key": "2022-06",
+    "month": "June",
+    "year": 2022,
+    "page": 28,
+    "gross": "63493",
+    "deduction": "5417",
+    "net": "58076",
+    "file": "2022-06.pdf"
+  },
+  {
+    "key": "2022-07",
+    "month": "July",
+    "year": 2022,
+    "page": 29,
+    "gross": "63493",
+    "deduction": "5610",
+    "net": "57883",
+    "file": "2022-07.pdf"
+  },
+  {
+    "key": "2022-08",
+    "month": "August",
+    "year": 2022,
+    "page": 30,
+    "gross": "65208",
+    "deduction": "5757",
+    "net": "59451",
+    "file": "2022-08.pdf"
+  },
+  {
+    "key": "2022-09",
+    "month": "September",
+    "year": 2022,
+    "page": 31,
+    "gross": "66729",
+    "deduction": "5570",
+    "net": "61159",
+    "file": "2022-09.pdf"
+  },
+  {
+    "key": "2022-10",
+    "month": "October",
+    "year": 2022,
+    "page": 32,
+    "gross": "66729",
+    "deduction": "6318",
+    "net": "60411",
+    "file": "2022-10.pdf"
+  },
+  {
+    "key": "2022-11",
+    "month": "November",
+    "year": 2022,
+    "page": 33,
+    "gross": "67695",
+    "deduction": "5841",
+    "net": "61854",
+    "file": "2022-11.pdf"
+  },
+  {
+    "key": "2022-12",
+    "month": "December",
+    "year": 2022,
+    "page": 34,
+    "gross": "67695",
+    "deduction": "6029",
+    "net": "61666",
+    "file": "2022-12.pdf"
+  },
+  {
+    "key": "2023-01",
+    "month": "January",
+    "year": 2023,
+    "page": 35,
+    "gross": "67695",
+    "deduction": "5652",
+    "net": "62043",
+    "file": "2023-01.pdf"
+  },
+  {
+    "key": "2023-02",
+    "month": "February",
+    "year": 2023,
+    "page": 36,
+    "gross": "68724",
+    "deduction": "12828",
+    "net": "55896",
+    "file": "2023-02.pdf"
+  },
+  {
+    "key": "2023-03",
+    "month": "March",
+    "year": 2023,
+    "page": 37,
+    "gross": "71276",
+    "deduction": "13278",
+    "net": "57998",
+    "file": "2023-03.pdf"
+  },
+  {
+    "key": "2023-04",
+    "month": "April",
+    "year": 2023,
+    "page": 38,
+    "gross": "71276",
+    "deduction": "15321",
+    "net": "55955",
+    "file": "2023-04.pdf"
+  },
+  {
+    "key": "2023-05",
+    "month": "May",
+    "year": 2023,
+    "page": 39,
+    "gross": "71543",
+    "deduction": "15406",
+    "net": "56137",
+    "file": "2023-05.pdf"
+  },
+  {
+    "key": "2023-06",
+    "month": "June",
+    "year": 2023,
+    "page": 40,
+    "gross": "66800",
+    "deduction": "14046",
+    "net": "52754",
+    "file": "2023-06.pdf"
+  },
+  {
+    "key": "2023-07",
+    "month": "July",
+    "year": 2023,
+    "page": 41,
+    "gross": "71543",
+    "deduction": "15424",
+    "net": "56119",
+    "file": "2023-07.pdf"
+  },
+  {
+    "key": "2023-08",
+    "month": "August",
+    "year": 2023,
+    "page": 42,
+    "gross": "72745",
+    "deduction": "15786",
+    "net": "56959",
+    "file": "2023-08.pdf"
+  },
+  {
+    "key": "2023-09",
+    "month": "September",
+    "year": 2023,
+    "page": 43,
+    "gross": "72745",
+    "deduction": "15798",
+    "net": "56947",
+    "file": "2023-09.pdf"
+  },
+  {
+    "key": "2023-10",
+    "month": "October",
+    "year": 2023,
+    "page": 44,
+    "gross": "70412",
+    "deduction": "15139",
+    "net": "55273",
+    "file": "2023-10.pdf"
+  },
+  {
+    "key": "2023-11",
+    "month": "November",
+    "year": 2023,
+    "page": 45,
+    "gross": "74783",
+    "deduction": "17500",
+    "net": "57283",
+    "file": "2023-11.pdf"
+  },
+  {
+    "key": "2023-12",
+    "month": "December",
+    "year": 2023,
+    "page": 46,
+    "gross": "74783",
+    "deduction": "10648",
+    "net": "64135",
+    "file": "2023-12.pdf"
+  },
+  {
+    "key": "2024-01",
+    "month": "January",
+    "year": 2024,
+    "page": 47,
+    "gross": "74783",
+    "deduction": "10477",
+    "net": "64306",
+    "file": "2024-01.pdf"
+  },
+  {
+    "key": "2024-02",
+    "month": "February",
+    "year": 2024,
+    "page": 48,
+    "gross": "74783",
+    "deduction": "14445",
+    "net": "60338",
+    "file": "2024-02.pdf"
+  },
+  {
+    "key": "2024-03",
+    "month": "March",
+    "year": 2024,
+    "page": 49,
+    "gross": "77462",
+    "deduction": "24485.72",
+    "net": "52976.28",
+    "file": "2024-03.pdf"
+  },
+  {
+    "key": "2024-04",
+    "month": "April",
+    "year": 2024,
+    "page": 50,
+    "gross": "77462",
+    "deduction": "17755",
+    "net": "59707",
+    "file": "2024-04.pdf"
+  },
+  {
+    "key": "2024-05",
+    "month": "May",
+    "year": 2024,
+    "page": 51,
+    "gross": "77462",
+    "deduction": "17312",
+    "net": "60150",
+    "file": "2024-05.pdf"
+  },
+  {
+    "key": "2024-06",
+    "month": "June",
+    "year": 2024,
+    "page": 52,
+    "gross": "77565",
+    "deduction": "17336",
+    "net": "60229",
+    "file": "2024-06.pdf"
+  },
+  {
+    "key": "2024-07",
+    "month": "July",
+    "year": 2024,
+    "page": 53,
+    "gross": "89961",
+    "deduction": "19963",
+    "net": "69998",
+    "file": "2024-07.pdf"
+  },
+  {
+    "key": "2024-08",
+    "month": "August",
+    "year": 2024,
+    "page": 54,
+    "gross": "93109",
+    "deduction": "16491",
+    "net": "76618",
+    "file": "2024-08.pdf"
+  },
+  {
+    "key": "2024-09",
+    "month": "September",
+    "year": 2024,
+    "page": 55,
+    "gross": "93309",
+    "deduction": "17104",
+    "net": "76205",
+    "file": "2024-09.pdf"
+  },
+  {
+    "key": "2024-10",
+    "month": "October",
+    "year": 2024,
+    "page": 56,
+    "gross": "94809",
+    "deduction": "18168",
+    "net": "76641",
+    "file": "2024-10.pdf"
+  },
+  {
+    "key": "2024-11",
+    "month": "November",
+    "year": 2024,
+    "page": 57,
+    "gross": "95211",
+    "deduction": "18272",
+    "net": "76939",
+    "file": "2024-11.pdf"
+  },
+  {
+    "key": "2024-12",
+    "month": "December",
+    "year": 2024,
+    "page": 58,
+    "gross": "95211",
+    "deduction": "18062",
+    "net": "77149",
+    "file": "2024-12.pdf"
+  },
+  {
+    "key": "2025-01",
+    "month": "January",
+    "year": 2025,
+    "page": 59,
+    "gross": "96711",
+    "deduction": "10874",
+    "net": "85837",
+    "file": "2025-01.pdf"
+  },
+  {
+    "key": "2025-02",
+    "month": "February",
+    "year": 2025,
+    "page": 60,
+    "gross": "96201",
+    "deduction": "13379",
+    "net": "82822",
+    "file": "2025-02.pdf"
+  },
+  {
+    "key": "2025-03",
+    "month": "March",
+    "year": 2025,
+    "page": 61,
+    "gross": "99507",
+    "deduction": "22970",
+    "net": "76537",
+    "file": "2025-03.pdf"
+  },
+  {
+    "key": "2025-04",
+    "month": "April",
+    "year": 2025,
+    "page": 62,
+    "gross": "101007",
+    "deduction": "22086",
+    "net": "78921",
+    "file": "2025-04.pdf"
+  },
+  {
+    "key": "2025-05",
+    "month": "May",
+    "year": 2025,
+    "page": 63,
+    "gross": "98587",
+    "deduction": "16516",
+    "net": "82071",
+    "file": "2025-05.pdf"
+  },
+  {
+    "key": "2025-06",
+    "month": "June",
+    "year": 2025,
+    "page": 64,
+    "gross": "96248",
+    "deduction": "16893",
+    "net": "79355",
+    "file": "2025-06.pdf"
+  },
+  {
+    "key": "2025-07",
+    "month": "July",
+    "year": 2025,
+    "page": 65,
+    "gross": "97748",
+    "deduction": "16516",
+    "net": "81232",
+    "file": "2025-07.pdf"
+  },
+  {
+    "key": "2025-08",
+    "month": "August",
+    "year": 2025,
+    "page": 66,
+    "gross": "97117",
+    "deduction": "24753",
+    "net": "72364",
+    "file": "2025-08.pdf"
+  },
+  {
+    "key": "2025-09",
+    "month": "September",
+    "year": 2025,
+    "page": 67,
+    "gross": "97117",
+    "deduction": "23766",
+    "net": "73351",
+    "file": "2025-09.pdf"
+  },
+  {
+    "key": "2025-10",
+    "month": "October",
+    "year": 2025,
+    "page": 68,
+    "gross": "98617",
+    "deduction": "15769",
+    "net": "82848",
+    "file": "2025-10.pdf"
+  },
+  {
+    "key": "2025-11",
+    "month": "November",
+    "year": 2025,
+    "page": 69,
+    "gross": "99210",
+    "deduction": "8527",
+    "net": "90683",
+    "file": "2025-11.pdf"
+  },
+  {
+    "key": "2025-12",
+    "month": "December",
+    "year": 2025,
+    "page": 70,
+    "gross": "99210",
+    "deduction": "7738",
+    "net": "91472",
+    "file": "2025-12.pdf"
+  },
+  {
+    "key": "2026-01",
+    "month": "January",
+    "year": 2026,
+    "page": 71,
+    "gross": "100710",
+    "deduction": "7742",
+    "net": "92968",
+    "file": "2026-01.pdf"
+  },
+  {
+    "key": "2026-02",
+    "month": "February",
+    "year": 2026,
+    "page": 72,
+    "gross": "96813",
+    "deduction": "9936",
+    "net": "86877",
+    "file": "2026-02.pdf"
+  },
+  {
+    "key": "2026-03",
+    "month": "March",
+    "year": 2026,
+    "page": 73,
+    "gross": "103335",
+    "deduction": "26748",
+    "net": "76587",
+    "file": "2026-03.pdf"
+  },
+  {
+    "key": "2026-04",
+    "month": "April",
+    "year": 2026,
+    "page": 74,
+    "gross": "104835",
+    "deduction": "17989",
+    "net": "86846",
+    "file": "2026-04.pdf"
+  },
+  {
+    "key": "2026-05",
+    "month": "May",
+    "year": 2026,
+    "page": 75,
+    "gross": "103875",
+    "deduction": "18148",
+    "net": "85727",
+    "file": "2026-05.pdf"
+  },
+  {
+    "key": "2026-06",
+    "month": "June",
+    "year": 2026,
+    "page": 76,
+    "gross": "103875",
+    "deduction": "17878",
+    "net": "85997",
+    "file": "2026-06.pdf"
+  },
+  {
+    "key": "2026-07",
+    "month": "July",
+    "year": 2026,
+    "page": 77,
+    "gross": "105375",
+    "deduction": "17737",
+    "net": "87638",
+    "file": "2026-07.pdf"
+  },
+  {
+    "key": "2026-08",
+    "month": "August",
+    "year": 2026,
+    "page": 78,
+    "gross": "105524",
+    "deduction": "18005",
+    "net": "87519",
+    "file": "2026-08.pdf"
+  },
+  {
+    "key": "2026-09",
+    "month": "September",
+    "year": 2026,
+    "page": 79,
+    "gross": "102007",
+    "deduction": "17888",
+    "net": "84119",
+    "file": "2026-09.pdf"
+  },
+  {
+    "key": "2026-10",
+    "month": "October",
+    "year": 2026,
+    "page": 80,
+    "gross": "107024",
+    "deduction": "18772",
+    "net": "88252",
+    "file": "2026-10.pdf"
+  },
+  {
+    "key": "2026-11",
+    "month": "November",
+    "year": 2026,
+    "page": 81,
+    "gross": "108230",
+    "deduction": "20245",
+    "net": "87985",
+    "file": "2026-11.pdf"
+  }
+]

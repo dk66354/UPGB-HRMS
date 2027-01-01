@@ -15,6 +15,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.*
 import androidx.compose.ui.platform.LocalContext
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
+import androidx.core.content.FileProvider
+import org.json.JSONArray
+import java.io.File
 import com.upgb.hrms.R
 
 private val BankBlue = Color(0xFF0866A8)
@@ -101,29 +109,149 @@ private val modules = listOf(
     }
 }
 
+private data class SalaryRecord(
+    val key: String, val month: String, val year: Int,
+    val gross: String, val deduction: String, val net: String, val file: String
+)
+
+private fun loadSalaryRecords(context: android.content.Context): List<SalaryRecord> {
+    val json = context.assets.open("salary_index.json").bufferedReader().use { it.readText() }
+    val arr = JSONArray(json)
+    return (0 until arr.length()).map { i ->
+        val o = arr.getJSONObject(i)
+        SalaryRecord(
+            o.getString("key"), o.getString("month"), o.getInt("year"),
+            o.optString("gross", ""), o.optString("deduction", ""),
+            o.optString("net", ""), o.getString("file")
+        )
+    }
+}
+
 @Composable private fun SalaryScreen(onBack: () -> Unit) {
-    var month by remember { mutableStateOf("November") }; var year by remember { mutableStateOf("2026") }
-    var preview by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val records = remember { loadSalaryRecords(context) }
+    val years = records.map { it.year }.distinct().sorted()
+    var selectedYear by remember { mutableIntStateOf(2026) }
+    val yearRecords = records.filter { it.year == selectedYear }
+    var selectedKey by remember { mutableStateOf("2026-11") }
+    val selected = records.firstOrNull { it.key == selectedKey } ?: records.last()
+
+    fun copyAssetToCache(record: SalaryRecord): File {
+        val dir = File(context.cacheDir, "salary_slips").apply { mkdirs() }
+        val out = File(dir, record.file)
+        context.assets.open("payslips/${record.file}").use { input ->
+            out.outputStream().use { output -> input.copyTo(output) }
+        }
+        return out
+    }
+
+    val downloadLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/pdf")
+    ) { uri: Uri? ->
+        if (uri != null) {
+            runCatching {
+                context.assets.open("payslips/${selected.file}").use { input ->
+                    context.contentResolver.openOutputStream(uri)?.use { output -> input.copyTo(output) }
+                        ?: error("Unable to open destination")
+                }
+            }.onSuccess {
+                Toast.makeText(context, "Salary slip downloaded", Toast.LENGTH_LONG).show()
+            }.onFailure {
+                Toast.makeText(context, "Download failed: ${it.message}", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    fun previewSelected() {
+        runCatching {
+            val file = copyAssetToCache(selected)
+            val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "application/pdf")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            context.startActivity(Intent.createChooser(intent, "Preview salary slip"))
+        }.onFailure {
+            Toast.makeText(context, "No PDF viewer found: ${it.message}", Toast.LENGTH_LONG).show()
+        }
+    }
+
     Column(Modifier.fillMaxSize().background(Pale).verticalScroll(rememberScrollState()).padding(16.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) { IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, null, tint = BankBlue) }; Text("Salary Slip", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = BankBlue) }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, null, tint = BankBlue) }
+            Text("Salary Slip", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = BankBlue)
+        }
         Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(18.dp)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text("Select Month & Year", fontWeight = FontWeight.SemiBold, color = BankBlue)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    var mExpanded by remember { mutableStateOf(false) }; var yExpanded by remember { mutableStateOf(false) }
-                    Box(Modifier.weight(1f)) { OutlinedButton(onClick = { mExpanded = true }, modifier = Modifier.fillMaxWidth()) { Text(month, maxLines = 1) }; DropdownMenu(mExpanded, { mExpanded = false }) { listOf("January","February","March","April","May","June","July","August","September","October","November","December").forEach { DropdownMenuItem(text = { Text(it) }, onClick = { month = it; mExpanded = false }) } } }
-                    Box(Modifier.weight(.7f)) { OutlinedButton(onClick = { yExpanded = true }, modifier = Modifier.fillMaxWidth()) { Text(year) }; DropdownMenu(yExpanded, { yExpanded = false }) { (2024..2027).forEach { DropdownMenuItem(text = { Text(it.toString()) }, onClick = { year = it.toString(); yExpanded = false }) } } }
-                    Button(onClick = { }, contentPadding = PaddingValues(horizontal = 10.dp, vertical = 12.dp)) { Icon(Icons.Default.Download, null, Modifier.size(17.dp)); Spacer(Modifier.width(4.dp)); Text("Download", fontSize = 11.sp) }
+                    var mExpanded by remember { mutableStateOf(false) }
+                    var yExpanded by remember { mutableStateOf(false) }
+                    Box(Modifier.weight(1f)) {
+                        OutlinedButton(onClick = { mExpanded = true }, modifier = Modifier.fillMaxWidth()) {
+                            Text(selected.month, maxLines = 1)
+                        }
+                        DropdownMenu(mExpanded, { mExpanded = false }) {
+                            yearRecords.forEach { record ->
+                                DropdownMenuItem(text = { Text(record.month) }, onClick = {
+                                    selectedKey = record.key
+                                    mExpanded = false
+                                })
+                            }
+                        }
+                    }
+                    Box(Modifier.weight(.7f)) {
+                        OutlinedButton(onClick = { yExpanded = true }, modifier = Modifier.fillMaxWidth()) {
+                            Text(selectedYear.toString())
+                        }
+                        DropdownMenu(yExpanded, { yExpanded = false }) {
+                            years.forEach { y ->
+                                DropdownMenuItem(text = { Text(y.toString()) }, onClick = {
+                                    selectedYear = y
+                                    val latest = records.filter { it.year == y }.last()
+                                    selectedKey = latest.key
+                                    yExpanded = false
+                                })
+                            }
+                        }
+                    }
+                    Button(onClick = { downloadLauncher.launch("UPGB-Salary-Slip-${selected.key}.pdf") },
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 12.dp)) {
+                        Icon(Icons.Default.Download, null, Modifier.size(17.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text("Download", fontSize = 11.sp)
+                    }
                 }
+                Text("81 available slips · May 2022 is not present in the uploaded PDF",
+                    color = Color.Gray, fontSize = 11.sp)
             }
         }
-        Spacer(Modifier.height(16.dp)); Text("Salary Slip Preview", fontWeight = FontWeight.Bold, color = BankBlue, fontSize = 18.sp); Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(16.dp))
+        Text("Salary Slip Preview", fontWeight = FontWeight.Bold, color = BankBlue, fontSize = 18.sp)
+        Spacer(Modifier.height(8.dp))
         Card(colors = CardDefaults.cardColors(containerColor = Color.White), shape = RoundedCornerShape(16.dp)) {
-            Column(Modifier.fillMaxWidth().padding(18.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Icon(Icons.Default.PictureAsPdf, null, tint = BankBlue, modifier = Modifier.size(52.dp)); Text("$month $year", fontWeight = FontWeight.Bold, color = BankBlue, fontSize = 18.sp)
-                Text("Your original payslip PDF will appear here after secure HRMS integration.", color = Color.Gray, fontSize = 12.sp)
-                OutlinedButton(onClick = { preview = !preview }, modifier = Modifier.fillMaxWidth()) { Icon(Icons.Default.Visibility, null); Spacer(Modifier.width(8.dp)); Text(if (preview) "Hide Preview" else "Preview Salary Slip") }
-                if (preview) Text("PDF preview is pending connection to the bank-authorized payslip service.", color = LeafGreen, fontSize = 12.sp)
+            Column(Modifier.fillMaxWidth().padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.PictureAsPdf, null, tint = BankBlue, modifier = Modifier.size(42.dp))
+                    Spacer(Modifier.width(12.dp))
+                    Column {
+                        Text("${selected.month} ${selected.year}", fontWeight = FontWeight.Bold, color = BankBlue, fontSize = 18.sp)
+                        Text("Original uploaded salary slip · Page ${records.indexOf(selected) + 1}", color = Color.Gray, fontSize = 11.sp)
+                    }
+                }
+                HorizontalDivider()
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Column { Text("Gross", color = Color.Gray, fontSize = 11.sp); Text("₹${selected.gross}", fontWeight = FontWeight.Bold, color = BankBlue) }
+                    Column { Text("Deduction", color = Color.Gray, fontSize = 11.sp); Text("₹${selected.deduction}", fontWeight = FontWeight.Bold, color = BankBlue) }
+                    Column { Text("Net Pay", color = Color.Gray, fontSize = 11.sp); Text("₹${selected.net}", fontWeight = FontWeight.Bold, color = LeafGreen) }
+                }
+                Button(onClick = { previewSelected() }, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Default.Visibility, null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Preview Original PDF")
+                }
+                Text("Preview opens the selected original PDF in your device's PDF viewer.",
+                    color = Color.Gray, fontSize = 11.sp)
             }
         }
     }

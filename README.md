@@ -22,3 +22,10 @@ Open this folder in Android Studio (JDK 17, Android SDK 35), allow Gradle sync, 
 5. When the run succeeds, open that run and download **UPGB-HRMS-debug-apk** under Artifacts. It contains `app-debug.apk`.
 
 The demo login currently accepts Employee ID `112933` and the demo password supplied by the user. This is hardcoded in the prototype and is NOT secure authentication. Do not publish this demo build or use real bank data. Replace it with an authorized backend login before wider distribution.
+
+
+## Personal demo salary-slip archive
+
+This demo build bundles 81 original one-page salary-slip PDFs supplied by the user, from February 2020 through November 2026. May 2022 is not present in the supplied 81-page PDF and is intentionally not fabricated. The Salary Slip screen lets the user select an available month/year, export that original PDF using Android's document picker, and open it in an installed PDF viewer.
+
+**Privacy warning:** these PDFs contain personal payroll and bank-account information. Do not push this build to a public GitHub repository or distribute the APK publicly. Keep the repository private and share the APK only with authorized people. This embedded archive is a local demo feature, not secure multi-employee HRMS authentication or a bank-authorized backend.
